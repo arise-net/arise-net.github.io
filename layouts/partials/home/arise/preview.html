@@ -1,4 +1,4 @@
-{{/* This partial is called only from explicitly enabled development builds. */}}
+{{/* Preview content is shown only when enabled and the section has no eligible content. */}}
 {{ if eq . "partners" }}
   {{ range seq 4 }}<div class="arise-preview-logo">Preview logo {{ . }}</div>{{ end }}
 {{ else }}
@@ -11,7 +11,7 @@
       <div class="arise-card__body">
         {{ if eq $type "updates" }}<p class="arise-card__meta">Preview date · Illustrative author</p>{{ end }}
         <h3>{{ if eq $type "projects" }}Preview project{{ else }}Preview article{{ end }} {{ . }}</h3>
-        <p>Illustrative placeholder to preview the layout; not published ARISE content.</p>
+        <p>Illustrative placeholder only; not a real ARISE {{ if eq $type "projects" }}project{{ else }}article{{ end }}.</p>
       </div>
     </article>
   {{ end }}

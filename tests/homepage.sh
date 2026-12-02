@@ -156,7 +156,7 @@ html="$tmp/output/index.html"
 for expected in 'Fixture Featured Project' 'Fixture Published Update' 'Fixture Middle Update' 'Fixture Third Update' 'Tai Loureiro, Layla Danby' 'Fixture Partner logo' 'Fixture Unordered Partner logo' 'arise-partner--variants' '/arise/projects/' '/arise/insights/' '/arise/contact/' '/arise/images/people/tai.png' 'arise-footer' 'https://github.com/arise-net' 'mailto:fixture@example.invalid' 'Fixture email'; do
   if ! grep -Fq "$expected" "$html"; then echo "Missing: $expected" >&2; exit 1; fi
 done
-for unexpected in 'Fixture Draft Project' 'Fixture Future Project' 'Fixture Draft Update' 'Fixture Future Update' 'Fixture Expired Update' 'Fixture Older Update' 'Fixture Missing Logo' 'Inactive fixture' 'Project B' 'Hugoplate' 'Development preview' 'Preview project' 'Preview article' 'Preview logo'; do
+for unexpected in 'Fixture Draft Project' 'Fixture Future Project' 'Fixture Draft Update' 'Fixture Future Update' 'Fixture Expired Update' 'Fixture Older Update' 'Fixture Missing Logo' 'Inactive fixture' 'Project B' 'Hugoplate' 'Illustrative preview' 'Preview project' 'Preview article' 'Preview logo'; do
   if grep -Fq "$unexpected" "$html"; then echo "Unexpected: $unexpected" >&2; exit 1; fi
 done
 newest=$(grep -n -m 1 'Fixture Published Update' "$html" | cut -d: -f1)
@@ -168,22 +168,34 @@ if [ "$newest" -ge "$middle" ] || [ "$middle" -ge "$third" ]; then
 fi
 
 for env in production development; do
-  HUGO_PARAMS_HOMEPAGE_PREVIEW=true HUGO_DATADIR="$tmp/empty-data" HUGO_RESOURCEDIR="$tmp/resources" hugo --noBuildLock \
+  HUGO_DATADIR="$tmp/empty-data" HUGO_RESOURCEDIR="$tmp/resources" hugo --noBuildLock \
     --contentDir "$tmp/empty-content" --destination "$tmp/$env" --cacheDir "$tmp/cache" \
     --baseURL https://example.org/arise/ --environment "$env"
   html="$tmp/$env/index.html"
   for expected in 'arise-hero' 'arise-focus-grid' 'arise-footer' 'https://github.com/arise-net'; do
     if ! grep -Fq "$expected" "$html"; then echo "Missing from $env: $expected" >&2; exit 1; fi
   done
-  if [ "$env" = development ]; then
-    for expected in 'Development preview' 'Preview project' 'Preview article' 'Preview logo'; do
-      if ! grep -Fq "$expected" "$html"; then echo "Missing preview: $expected" >&2; exit 1; fi
-    done
-  else
-    for unexpected in 'Development preview' 'Preview project' 'Preview article' 'Preview logo' 'arise-projects-title' 'arise-updates-title' 'arise-partners-title'; do
-      if grep -Fq "$unexpected" "$html"; then echo "Unexpected in production: $unexpected" >&2; exit 1; fi
-    done
-  fi
+  for expected in 'Illustrative preview · not real projects' 'Illustrative preview · not real articles or authors' 'Illustrative preview · not real partner logos' 'Preview project' 'Preview article' 'Preview logo'; do
+    if ! grep -Fq "$expected" "$html"; then echo "Missing $env preview: $expected" >&2; exit 1; fi
+  done
   if ! grep -Fq 'arise-footer' "$tmp/$env/about/index.html"; then echo "Footer missing from About in $env" >&2; exit 1; fi
+done
+
+css=$(find "$tmp/production/css" -name 'main.bundle.min.*.css' -print -quit)
+if [ -z "$css" ]; then echo "Production stylesheet not found" >&2; exit 1; fi
+for colour in '#003f49' '#22a1a3' '#bce3f6' '#dd6ba7' '#dce6a7' '#66b9dd'; do
+  # Split minified CSS into declarations to avoid long-line grep failures on Windows.
+  if ! awk -v pattern="$colour" 'BEGIN { RS=";"; found=0 } index(tolower($0),tolower(pattern)) { found=1; exit } END { exit !found }' "$css"; then
+    echo "Brand colour missing from stylesheet: $colour" >&2
+    exit 1
+  fi
+done
+
+HUGO_PARAMS_HOMEPAGE_PREVIEW=false HUGO_DATADIR="$tmp/empty-data" HUGO_RESOURCEDIR="$tmp/resources" hugo --noBuildLock \
+  --contentDir "$tmp/empty-content" --destination "$tmp/preview-disabled" --cacheDir "$tmp/cache" \
+  --baseURL https://example.org/arise/ --environment production
+html="$tmp/preview-disabled/index.html"
+for unexpected in 'Illustrative preview' 'Preview project' 'Preview article' 'Preview logo' 'arise-projects-title' 'arise-updates-title' 'arise-partners-title'; do
+  if grep -Fq "$unexpected" "$html"; then echo "Unexpected with previews disabled: $unexpected" >&2; exit 1; fi
 done
 echo "Homepage fixture checks passed."

@@ -4,7 +4,7 @@
   {{ $eligible := partial "home/arise/published.html" .RegularPagesRecursive }}
   {{ $featured = where $eligible "Params.featured" true }}
 {{ end }}
-{{ $preview := and hugo.IsDevelopment site.Params.homepage.preview (not $featured) }}
+{{ $preview := and site.Params.homepage.preview (not $featured) }}
 {{ if or $featured $preview }}
   <section class="arise-section" aria-labelledby="arise-projects-title">
     <div class="arise-container">
@@ -15,7 +15,7 @@
         </div>
         {{ with $section }}<a class="arise-text-link" href="{{ .RelPermalink }}">{{ $.Params.projects.link_label }} <span aria-hidden="true">→</span></a>{{ end }}
       </div>
-      {{ if $preview }}<p class="arise-preview-notice">Development preview · illustrative content, not real projects</p>{{ end }}
+      {{ if $preview }}<p class="arise-preview-notice">Illustrative preview · not real projects</p>{{ end }}
       <div class="arise-card-grid">
         {{ if $featured }}
           {{ range first 3 $featured }}{{ partial "home/arise/card.html" (dict "page" . "showMeta" false) }}{{ end }}

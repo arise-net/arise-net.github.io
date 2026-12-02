@@ -1,6 +1,6 @@
 # Global
 enablePWA = false # to avoid Progressive Web App (PWA)
-colorScheme = "blowfish"
+colorScheme = "arise"
 defaultAppearance = "dark"
 autoSwitchAppearance = false
 replyByEmail = false

@@ -2,12 +2,12 @@
 {{ range site.Data.partners }}
   {{ if and .name .logo (resources.Get .logo) }}{{ $partners = $partners | append . }}{{ end }}
 {{ end }}
-{{ $preview := and hugo.IsDevelopment site.Params.homepage.preview (not $partners) }}
+{{ $preview := and site.Params.homepage.preview (not $partners) }}
 {{ if or $partners $preview }}
   <section class="arise-section arise-partners" aria-labelledby="arise-partners-title">
     <div class="arise-container">
       <h2 id="arise-partners-title">{{ .Params.partners.title }}</h2>
-      {{ if $preview }}<p class="arise-preview-notice">Development preview · illustrative logos, not real partners</p>{{ end }}
+      {{ if $preview }}<p class="arise-preview-notice">Illustrative preview · not real partner logos</p>{{ end }}
       <div class="arise-partner-grid">
         {{ if $partners }}
           {{ range sort $partners "order" }}

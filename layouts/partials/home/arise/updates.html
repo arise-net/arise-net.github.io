@@ -3,7 +3,7 @@
   {{ $section := site.GetPage (printf "/%s" .section) }}
   {{ $eligible := slice }}
   {{ with $section }}{{ $eligible = partial "home/arise/published.html" .RegularPagesRecursive }}{{ end }}
-  {{ $preview := and hugo.IsDevelopment site.Params.homepage.preview (not $eligible) }}
+  {{ $preview := and site.Params.homepage.preview (not $eligible) }}
   {{ if or $eligible $preview }}
     <section class="arise-section arise-section--tinted" aria-labelledby="arise-updates-title">
       <div class="arise-container">
@@ -14,7 +14,7 @@
           </div>
           {{ with $section }}<a class="arise-text-link" href="{{ .RelPermalink }}">{{ $settings.link_label }} <span aria-hidden="true">→</span></a>{{ end }}
         </div>
-        {{ if $preview }}<p class="arise-preview-notice">Development preview · illustrative content, not real articles or authors</p>{{ end }}
+        {{ if $preview }}<p class="arise-preview-notice">Illustrative preview · not real articles or authors</p>{{ end }}
         <div class="arise-card-grid">
           {{ if $eligible }}
             {{ range first 3 (sort $eligible "PublishDate" "desc") }}{{ partial "home/arise/card.html" (dict "page" . "showMeta" true) }}{{ end }}
