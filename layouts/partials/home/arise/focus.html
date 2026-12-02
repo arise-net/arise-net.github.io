@@ -1,0 +1,20 @@
+{{ with .Params.focus }}
+  {{ with .items }}
+    <section class="arise-section arise-section--tinted" aria-labelledby="arise-focus-title">
+      <div class="arise-container">
+        <p class="arise-eyebrow">{{ $.Params.focus.label }}</p>
+        <h2 id="arise-focus-title">{{ $.Params.focus.title }}</h2>
+        <p class="arise-section__intro">{{ $.Params.focus.introduction }}</p>
+        <ul class="arise-focus-grid" role="list">
+          {{ range . }}
+            <li>
+              {{ with .icon }}<span class="arise-focus__icon" aria-hidden="true">{{ partial "icon.html" . }}</span>{{ end }}
+              <h3>{{ .title }}</h3>
+              {{ with .description }}<p>{{ . }}</p>{{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+    </section>
+  {{ end }}
+{{ end }}

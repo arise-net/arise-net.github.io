@@ -1,0 +1,18 @@
+{{/* This partial is called only from explicitly enabled development builds. */}}
+{{ if eq . "partners" }}
+  {{ range seq 4 }}<div class="arise-preview-logo">Preview logo {{ . }}</div>{{ end }}
+{{ else }}
+  {{ $type := . }}
+  {{ range seq 3 }}
+    <article class="arise-card {{ if eq $type "updates" }}arise-card--editorial{{ end }}">
+      <div class="arise-preview-image" aria-hidden="true">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><path d="M0 130 Q100 75 200 130 T400 130 V200 H0 Z"/><path d="M0 160 Q100 110 200 160 T400 160 V200 H0 Z"/></svg>
+      </div>
+      <div class="arise-card__body">
+        {{ if eq $type "updates" }}<p class="arise-card__meta">Preview date · Illustrative author</p>{{ end }}
+        <h3>{{ if eq $type "projects" }}Preview project{{ else }}Preview article{{ end }} {{ . }}</h3>
+        <p>Illustrative placeholder to preview the layout; not published ARISE content.</p>
+      </div>
+    </article>
+  {{ end }}
+{{ end }}

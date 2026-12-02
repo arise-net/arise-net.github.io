@@ -1,0 +1,31 @@
+identity:
+  name: "ARISE"
+  full_name: "Aquatic Research for Impact, Sustainability and Evidence"
+  description: "A network connecting research, policy and practice to support evidence-based decisions for aquatic sustainability."
+  logo: "images/logo/Logo_Branco.png"
+
+explore:
+  title: "Explore"
+  insights_label: "Insights"
+
+contact:
+  title: "Contact"
+  text: "Get in touch to discuss research collaboration or learn more about the network."
+  link_label: "Contact us"
+  email: "" # Optional: use a shared institutional address only.
+
+social:
+  title: "Connect"
+  links:
+    # Use author_link to reuse params.author.links, or url for another confirmed account.
+    - label: "GitHub"
+      icon: "github"
+      author_link: "github"
+
+policies:
+  label: "Site policies"
+  links:
+    - label: "Privacy"
+      page: "/privacy"
+    - label: "Accessibility"
+      page: "/accessibility"

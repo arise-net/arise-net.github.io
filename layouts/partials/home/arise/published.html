@@ -1,0 +1,9 @@
+{{/* Keep homepage listings safe even when Hugo is run with preview flags. */}}
+{{ $pages := slice }}
+{{ $now := now }}
+{{ range . }}
+  {{ if and (not .Draft) (not (.Date.After $now)) (not (.PublishDate.After $now)) (or .ExpiryDate.IsZero (not (.ExpiryDate.Before $now))) }}
+    {{ $pages = $pages | append . }}
+  {{ end }}
+{{ end }}
+{{ return $pages }}

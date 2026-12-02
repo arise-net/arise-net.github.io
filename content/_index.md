@@ -1,53 +1,54 @@
 ---
-# Banner
-banner:
+hero:
   title: "Aquatic Research for Impact, Sustainability and Evidence"
-  content: "A network of research, policy and practice to support evidence-based decisions."
-  image: "/images/banner.png"
-  button:
-    enable: true
-    label: "A quick link"
-    link: "https://app.sitepins.com/new/clone?name=Hugoplate&repository=https://github.com/zeon-studio/hugoplate/"
+  text: "A network of research, policy and practice to support evidence-based decisions."
+  image: "images/back/IMG_20240718_063957.jpg"
+  links:
+    - label: "Explore our projects"
+      page: "/projects"
+    - label: "About ARISE"
+      page: "/about"
 
-# Features
-features:
-  - title: "Mission"
-    image: "/images/service-1.png"
-    content: "Hugoplate is a comprehensive starter template that includes everything you need to get started with your Hugo project. What's Included in Hugoplate"
-    bulletpoints:
-      - "10+ Pre-build pages"
-      - "95+ Google Pagespeed Score"
-      - "Build with Hugo and TailwindCSS for easy and customizable styling"
-      - "Fully responsive on all devices"
-      - "SEO-optimized for better search engine rankings"
-      - "**Open-source and free** for personal and commercial use"
-    button:
-      enable: false
-      label: "Get Started Now"
-      link: "#"
+mission:
+  label: "Who we are"
+  title: "Connecting research, policy and practice"
+  text: "ARISE is a research network connecting research, policy and practice to support evidence-based decisions concerning aquatic systems and sustainability."
+  link_label: "Learn about ARISE"
 
-  - title: "Discover the Key Features Of Hugo"
-    image: "/images/service-2.png"
-    content: "Hugo is an all-in-one web framework for building fast, content-focused websites. It offers a range of exciting features for developers and website creators. Some of the key features are:"
-    bulletpoints:
-      - "Zero JS, by default: No JavaScript runtime overhead to slow you down."
-      - "Customizable: Tailwind, MDX, and 100+ other integrations to choose from."
-      - "UI-agnostic: Supports React, Preact, Svelte, Vue, Solid, Lit and more."
-    button:
-      enable: true
-      label: "Get Started Now"
-      link: "https://github.com/zeon-studio/hugoplate"
+focus:
+  label: "What we do"
+  title: "Our focus"
+  introduction: "Our work brings together evidence, sustainability, impact and collaboration."
+  items:
+    - title: "Research and scientific evidence"
+      icon: "search"
+      description: "Bringing scientific evidence into conversations about aquatic systems."
+    - title: "Aquatic sustainability"
+      icon: "globe"
+      description: "Exploring evidence to support the sustainability of aquatic systems."
+    - title: "Research impact and knowledge translation"
+      icon: "lightbulb"
+      description: "Connecting research findings with decisions, policy and practice."
+    - title: "Collaboration and capacity building"
+      icon: "graduation-cap"
+      description: "Connecting people and knowledge across research, policy and practice."
 
-  - title: "The Top Reasons to Choose Hugo for Your Hugo Project"
-    image: "/images/service-3.png"
-    content: "With Hugo, you can build modern and content-focused websites without sacrificing performance or ease of use."
-    bulletpoints:
-      - "Instantly load static sites for better user experience and SEO."
-      - "Intuitive syntax and support for popular frameworks make learning and using Hugo a breeze."
-      - "Use any front-end library or framework, or build custom components, for any project size."
-      - "Built on cutting-edge technology to keep your projects up-to-date with the latest web standards."
-    button:
-      enable: false
-      label: ""
-      link: ""
+projects:
+  label: "Our research"
+  title: "Featured projects"
+  link_label: "View all projects"
+
+updates:
+  label: "Knowledge and perspectives"
+  title: "Latest insights and updates"
+  section: "insights"
+  link_label: "View all updates"
+
+partners:
+  title: "Our partners"
+
+collaboration:
+  title: "Connect with ARISE"
+  text: "Interested in research collaboration or learning more about the network? Get in touch."
+  link_label: "Contact us"
 ---

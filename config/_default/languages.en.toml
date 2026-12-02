@@ -1,5 +1,5 @@
 # Global
-tile = "ARISE Website"
+title = "ARISE Website"
 languageCode = "en"
 languageName = "English"
 weight = 1

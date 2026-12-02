@@ -1,5 +1,5 @@
 theme = "blowfish"
-baseURL = "http://arise-net.github.io/"
+baseURL = "https://arise-net.github.io/"
 defaultContentLanguage = "en"
 
 enableRobotsTXT = true

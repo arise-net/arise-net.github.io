@@ -1,0 +1,15 @@
+{{ with .Params.mission }}
+  <section class="arise-section arise-mission" aria-labelledby="arise-mission-title">
+    <div class="arise-container arise-mission__inner">
+      <div>
+        <p class="arise-eyebrow">{{ .label }}</p>
+        <h2 id="arise-mission-title">{{ .title }}</h2>
+      </div>
+      <div>
+        <p>{{ .text }}</p>
+        {{ $label := .link_label }}
+        {{ with site.GetPage "/about" }}<a class="arise-text-link" href="{{ .RelPermalink }}">{{ $label }} <span aria-hidden="true">→</span></a>{{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}

@@ -1,0 +1,160 @@
+{{- $footer := site.Data.footer -}}
+{{- $identity := $footer.identity -}}
+{{- $contact := $footer.contact -}}
+{{- $contactPage := site.GetPage "/contact" -}}
+
+{{- /* Share the homepage's configured insights source, even on other pages. */ -}}
+{{- $insights := false -}}
+{{- with site.Home.Params.updates -}}
+  {{- with .section -}}
+    {{- with site.GetPage (printf "/%s" (strings.TrimPrefix "/" .)) -}}
+      {{- if .IsSection -}}{{- $insights = . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $explore := slice -}}
+{{- $seen := slice -}}
+{{- range site.Menus.main -}}
+  {{- $url := .URL -}}
+  {{- if or (eq (lower .Identifier) "insights") (eq (lower .Name) (lower $footer.explore.insights_label)) -}}
+    {{- $url = "" -}}
+    {{- with $insights -}}{{- $url = .RelPermalink -}}{{- end -}}
+  {{- end -}}
+  {{- if and .Name $url (not (strings.HasPrefix $url "#")) -}}
+    {{- $key := strings.TrimSuffix "/" (absURL $url) -}}
+    {{- if not (in $seen $key) -}}
+      {{- $seen = $seen | append $key -}}
+      {{- $explore = $explore | append (dict "label" .Name "url" $url) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $insights -}}
+  {{- if not (in $seen (strings.TrimSuffix "/" .Permalink)) -}}
+    {{- $explore = $explore | append (dict "label" $footer.explore.insights_label "url" .RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $authorLinks := dict -}}
+{{- with site.Params.author -}}
+  {{- range .links -}}
+    {{- $authorLinks = merge $authorLinks . -}}
+  {{- end -}}
+{{- end -}}
+{{- $socialLinks := slice -}}
+{{- range $footer.social.links -}}
+  {{- $url := .url -}}
+  {{- with .author_link -}}{{- $url = index $authorLinks . -}}{{- end -}}
+  {{- if and .label $url (or (strings.HasPrefix $url "https://") (strings.HasPrefix $url "http://") (strings.HasPrefix $url "mailto:")) -}}
+    {{- $socialLinks = $socialLinks | append (dict "label" .label "url" $url "icon" .icon) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $policyLinks := slice -}}
+{{- range $footer.policies.links -}}
+  {{- $label := .label -}}
+  {{- with site.GetPage .page -}}
+    {{- $policyLinks = $policyLinks | append (dict "label" $label "url" .RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- $showCopyright := ne site.Params.footer.showCopyright false -}}
+{{- $showThemeAttribution := ne site.Params.footer.showThemeAttribution false -}}
+
+<footer id="site-footer" class="arise-footer print:hidden">
+  <div class="arise-footer__inner">
+    <div class="arise-footer__grid">
+      <div>
+        <a class="arise-footer__brand" href="{{ site.Home.RelPermalink }}">
+          {{- with resources.Get $identity.logo -}}
+            <img class="arise-footer__logo nozoom" src="{{ .RelPermalink }}" alt="{{ $identity.name }}" {{ if ne .MediaType.SubType "svg" }}width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="lazy" decoding="async">
+          {{- else -}}
+            {{ $identity.name }}
+          {{- end -}}
+        </a>
+        <p class="arise-footer__name">{{ $identity.full_name }}</p>
+        <p class="arise-footer__description">{{ $identity.description }}</p>
+      </div>
+
+      {{- with $explore }}
+        <nav aria-labelledby="arise-footer-explore">
+          <h2 id="arise-footer-explore">{{ $footer.explore.title }}</h2>
+          <ul class="arise-footer__links" role="list">
+            {{- range . }}
+              <li><a href="{{ .url }}">{{ .label }}</a></li>
+            {{- end }}
+          </ul>
+        </nav>
+      {{- end }}
+
+      {{- if or $contactPage $contact.email }}
+        <div>
+          <h2>{{ $contact.title }}</h2>
+          <p>{{ $contact.text }}</p>
+          <ul class="arise-footer__links arise-footer__contact-links" role="list">
+            {{- with $contactPage }}
+              <li><a href="{{ .RelPermalink }}">{{ $contact.link_label }}</a></li>
+            {{- end }}
+            {{- with $contact.email }}
+              <li><a href="mailto:{{ . }}">{{ . }}</a></li>
+            {{- end }}
+          </ul>
+        </div>
+      {{- end }}
+
+      {{- with $socialLinks }}
+        <nav aria-labelledby="arise-footer-connect">
+          <h2 id="arise-footer-connect">{{ $footer.social.title }}</h2>
+          <ul class="arise-footer__links" role="list">
+            {{- range . }}
+              <li>
+                <a class="arise-footer__social" href="{{ .url }}">
+                  {{- if and .icon (resources.Get (printf "icons/%s.svg" .icon)) }}
+                    <span aria-hidden="true">{{ partial "icon.html" .icon }}</span>
+                  {{- end }}
+                  <span>{{ .label }}</span>
+                </a>
+              </li>
+            {{- end }}
+          </ul>
+        </nav>
+      {{- end }}
+    </div>
+
+    {{- if or $showCopyright $policyLinks $showThemeAttribution }}
+      <div class="arise-footer__bottom">
+        {{- if $showCopyright }}
+          <p>&copy; {{ now.Year }} {{ $identity.name }}</p>
+        {{- end }}
+        {{- with $policyLinks }}
+          <nav aria-label="{{ $footer.policies.label }}">
+            <ul class="arise-footer__links arise-footer__policies" role="list">
+              {{- range . }}
+                <li><a href="{{ .url }}">{{ .label }}</a></li>
+              {{- end }}
+            </ul>
+          </nav>
+        {{- end }}
+        {{- if $showThemeAttribution }}
+          {{- $hugo := `<a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a>` -}}
+          {{- $blowfish := `<a href="https://blowfish.page/" target="_blank" rel="noopener noreferrer">Blowfish</a>` -}}
+          <p>{{ i18n "footer.powered_by" (dict "Hugo" $hugo "Theme" $blowfish) | safeHTML }}</p>
+        {{- end }}
+      </div>
+    {{- end }}
+  </div>
+
+  {{- if not site.Params.disableImageZoom }}
+    <script>
+      mediumZoom(document.querySelectorAll("img:not(.nozoom)"), {
+        margin: 24,
+        background: "rgba(0,0,0,0.5)",
+        scrollOffset: 0,
+      });
+    </script>
+  {{- end }}
+  {{- $jsProcess := resources.Get "js/process.js" | resources.Minify | resources.Fingerprint (site.Params.fingerprintAlgorithm | default "sha512") -}}
+  <script src="{{ $jsProcess.RelPermalink }}" integrity="{{ $jsProcess.Data.Integrity }}"></script>
+  {{- if templates.Exists "partials/extend-footer.html" }}
+    {{ partialCached "extend-footer.html" . }}
+  {{- end }}
+</footer>

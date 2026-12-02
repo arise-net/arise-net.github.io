@@ -1,0 +1,25 @@
+{{ with .Params.hero }}
+  <section class="arise-hero" aria-labelledby="arise-hero-title">
+    {{ with .image }}
+      {{ with resources.Get . }}
+        {{ $image := . }}
+        {{ if ne .MediaType.SubType "svg" }}{{ $image = .Resize "1600x" }}{{ end }}
+        <img class="arise-hero__image nozoom" src="{{ $image.RelPermalink }}" alt="" fetchpriority="high">
+      {{ end }}
+    {{ end }}
+    <div class="arise-container arise-hero__container">
+    <div class="arise-hero__content">
+      <p class="arise-hero__eyebrow">ARISE</p>
+      <h1 id="arise-hero-title">{{ .title }}</h1>
+      <p class="arise-hero__text">{{ .text }}</p>
+      <div class="arise-hero__links">
+        {{ range $index, $link := .links }}
+          {{ with site.GetPage $link.page }}
+            <a class="arise-button {{ if $index }}arise-button--outline{{ else }}arise-button--light{{ end }}" href="{{ .RelPermalink }}">{{ $link.label }}</a>
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+    </div>
+  </section>
+{{ end }}

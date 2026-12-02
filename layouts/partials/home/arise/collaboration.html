@@ -1,0 +1,12 @@
+{{ with .Params.collaboration }}
+  <section class="arise-section arise-collaboration" aria-labelledby="arise-collaboration-title">
+    <div class="arise-container arise-collaboration__inner">
+      <div>
+        <h2 id="arise-collaboration-title">{{ .title }}</h2>
+        <p>{{ .text }}</p>
+      </div>
+      {{ $label := .link_label }}
+      {{ with site.GetPage "/contact" }}<a class="arise-button arise-button--light" href="{{ .RelPermalink }}">{{ $label }}</a>{{ end }}
+    </div>
+  </section>
+{{ end }}

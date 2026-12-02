@@ -1,0 +1,46 @@
+{{ $page := .page }}
+{{ $image := false }}
+{{ $imageURL := "" }}
+{{ if not $page.Params.hideFeatureImage }}
+  {{ with $page.Params.featureimage }}
+    {{ if or (strings.HasPrefix . "https://") (strings.HasPrefix . "http://") }}
+      {{ $imageURL = . }}
+    {{ else }}
+      {{ $image = $page.Resources.GetMatch . }}
+      {{ if not $image }}{{ $image = resources.Get (strings.TrimPrefix "/" .) }}{{ end }}
+      {{ if and (not $image) (strings.HasPrefix . "/") (fileExists (printf "static/%s" (strings.TrimPrefix "/" .))) }}
+        {{ $imageURL = strings.TrimPrefix "/" . | relURL }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if not (or $image $imageURL) }}
+    {{ $images := $page.Resources.ByType "image" }}
+    {{ range slice "*feature*" "*cover*" "*thumbnail*" }}
+      {{ if not $image }}{{ $image = $images.GetMatch . }}{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ with $image }}
+    {{ if eq .MediaType.SubType "svg" }}
+      {{ $imageURL = .RelPermalink }}
+    {{ else }}
+      {{ $imageURL = (.Resize "800x").RelPermalink }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+<article class="arise-card {{ if .showMeta }}arise-card--editorial{{ end }}">
+  {{ with $imageURL }}<a class="arise-card__image" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . }}" alt="" loading="lazy" decoding="async"></a>{{ end }}
+  <div class="arise-card__body">
+    {{ if .showMeta }}
+      {{ if not $page.PublishDate.IsZero }}<time class="arise-card__meta" datetime="{{ $page.PublishDate.Format "2006-01-02" }}">{{ $page.PublishDate.Format (site.Params.dateFormat | default "2 January 2006") }}</time>{{ end }}
+      {{ $authors := slice }}
+      {{ range $page.Params.authors }}
+        {{ with site.GetPage (printf "/people/%s" .) }}
+          {{ if partial "home/arise/published.html" (slice .) }}{{ $authors = $authors | append .Title }}{{ end }}
+        {{ end }}
+      {{ end }}
+      {{ with $authors }}<p class="arise-card__meta">{{ delimit . ", " }}</p>{{ end }}
+    {{ end }}
+    <h3><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+    {{ with $page.Summary }}<p>{{ . | plainify }}</p>{{ end }}
+  </div>
+</article>
