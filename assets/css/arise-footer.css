@@ -1,5 +1,5 @@
 .arise-footer {
-  --arise-footer-bg: var(--arise-deep);
+  --arise-footer-bg: var(--arise-surface-dark);
   --arise-footer-text: var(--arise-pale-blue);
   --arise-footer-bright: #fff;
   --arise-footer-accent: var(--arise-lime);
